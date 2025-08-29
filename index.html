@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="id">
+<head>
+
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fahreza.co.id</title>
+    <meta name="description" content="Portofolio simple, futuristik, modern, dan enak dilihat." />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+
+      :root{
+        --bg:#0b0f1a;
+        --bg-2:#0a0d16;
+        --txt:#e6ecff;
+        --muted:#9aa6c0;
+        --primary:#6cf0ff;
+        --accent:#7b61ff;
+        --glow: 0 0 30px rgba(108,240,255,.35), 0 0 60px rgba(123,97,255,.25);
+        /* Ganti URL di bawah untuk foto background utama */
+        --hero-url:url('https://images.unsplash.com/photo-1520975922284-7b6834abd086?q=80&w=1600&auto=format&fit=crop');
+        /* Ganti URL di bawah untuk foto profil */
+        --avatar-url:url('PP.jpg');
+
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+    margin:0; font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,Arial; color:var(--txt);
+    background: radial-gradient(1200px 600px at 80% -10%, rgba(123,97,255,.25), transparent 60%),
+    radial-gradient(900px 400px at 10% 10%, rgba(108,240,255,.2), transparent 50%),
+    linear-gradient(180deg, var(--bg), var(--bg-2));
+    overflow-x:hidden;
+    }
+    a{color:inherit; text-decoration:none}
+    img{max-width:100%; display:block}
+    .container{width:min(1100px, 92%); margin-inline:auto}
+
+
+    /* NAV */
+    header{
+    position:fixed; inset:0 0 auto 0; z-index:50; backdrop-filter:saturate(180%) blur(12px);
+    background:rgba(10,12,24,.55); border-bottom:1px solid rgba(255,255,255,.06)
+    }
+    .nav{display:flex; align-items:center; justify-content:space-between; gap:16px; padding:14px 0}
+    .brand{display:flex; align-items:center; gap:12px; font-weight:700; letter-spacing:.3px}
+    .brand .dot{width:10px; height:10px; border-radius:999px; background:linear-gradient(135deg,var(--primary),var(--accent)); box-shadow:var(--glow)}
+    .links{display:flex; gap:20px; align-items:center}
+    .links a{font-weight:500; opacity:.85}
+    .btn{display:inline-flex; align-items:center; gap:10px; padding:10px 14px; border-radius:14px; border:1px solid rgba(255,255,255,.1); background:rgba(255,255,255,.04); transition:.25s; backdrop-filter:blur(6px)}
+    .btn:hover{transform:translateY(-1px); box-shadow:var(--glow)}
+    .menu-btn{display:none}
+
+
+    /* HERO */
+    .hero{position:relative; padding-top:88px}
+    .hero .bg{
+    position:absolute; inset:0; background-image: var(--hero-url);
+    background-size:cover; background-position:center; filter:brightness(.55) saturate(110%);
+    }
+    .hero .overlay{position:absolute; inset:0; background:radial-gradient(1200px 600px at 75% 10%, rgba(123,97,255,.3), transparent 60%),
+    radial-gradient(800px 400px at 10% 30%, rgba(108,240,255,.3), transparent 50%),
+    linear-gradient(to bottom, rgba(11,15,26,.3), rgba(11,15,26,1) 70%)}
+    .hero .inner{position:relative; padding:90px 0 60px}
+    .hero-card{
+    display:grid; grid-template-columns:160px 1fr; gap:24px; align-items:center;
+    padding:20px; border-radius:22px; border:1px solid rgba(255,255,255,.1);
+    background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+    backdrop-filter:blur(10px); box-shadow:var(--glow);
+    }
+    .avatar{width:160px; aspect-ratio:1/1; border-radius:20px; background:var(--avatar-url) center/cover; border:1px solid rgba(255,255,255,.15)}
+    .title{font-size:clamp(28px, 4vw, 44px); line-height:1.05; margin:0}
+    .subtitle{margin:.5rem 0 1rem; color:var(--muted)}
+    .cta{display:flex; gap:12px; flex-wrap:wrap; margin-top:10px}
+
+    /* SECTIONS */
+    section{padding:70px 0}
+    h2{font-size:clamp(22px,3vw,30px); margin:0 0 18px}
+    .muted{color:var(--muted)}
+
+    /* ABOUT */
+    .about{display:grid; grid-template-columns:1.2fr .8fr; gap:24px}
+    .card{padding:20px; border-radius:20px; border:1px solid rgba(255,255,255,.09); background:rgba(255,255,255,.04); backdrop-filter:blur(8px)}
+    .stats{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:14px}
+    .stat{padding:14px; border-radius:16px; background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.06); text-align:center}
+    .stat b{display:block; font-size:20px}
+
+    /* GALLERY */
+    .grid{display:grid; grid-template-columns:repeat(12,1fr); gap:12px}
+    .tile{position:relative; border-radius:16px; overflow:hidden; min-height:170px; border:1px solid rgba(255,255,255,.08); background:rgba(255,255,255,.03)}
+    .tile img{width:100%; height:100%; object-fit:cover; transition:transform .5s ease}
+    .tile:hover img{transform:scale(1.05)}
+    .tile:after{content:''; position:absolute; inset:0; background:linear-gradient(to top, rgba(0,0,0,.35), rgba(0,0,0,0)); opacity:.6}
+    .grid .w-6{grid-column:span 6}
+    .grid .w-3{grid-column:span 3}
+    .grid .w-4{grid-column:span 4}
+    .grid .w-5{grid-column:span 5}
+
+    /* CONTACT */
+    .contact-actions{display:flex; gap:12px; flex-wrap:wrap}
+    .icon{width:18px; height:18px; display:inline-block}
+
+    /* FOOTER */
+    footer{padding:28px 0 38px; color:var(--muted); border-top:1px solid rgba(255,255,255,.06)}
+
+    /* RESPONSIVE */
+    @media (max-width:900px){
+      .about{grid-template-columns:1fr}
+      .hero-card{grid-template-columns:1fr; text-align:center}
+      .avatar{margin:0 auto}
+      .links{display:none}
+      .menu-btn{display:inline-flex}
+    }
+    @media (max-width:640px){
+      .grid{grid-template-columns:repeat(6,1fr)}
+      .grid .w-6{grid-column:span 6}
+      .grid .w-5{grid-column:span 6}
+      .grid .w-4{grid-column:span 6}
+      .grid .w-3{grid-column:span 3}
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER / NAV -->
+  <header>
+    <div class="container nav">
+     <div class="brand"><span class="dot"></span> <span id="brandName">Fahreza Nur Salam</span></div>
+       <nav class="links" id="navLinks">
+         <a href="#about">Tentang</a>
+         <a href="#gallery">Kegiatan</a>
+         <a href="#contact" class="btn">Kontak</a>
+       </nav>
+       <button class="btn menu-btn" id="menuBtn" aria-label="toggle menu">☰</button>
+     </div>
+   </header>
+
+   <!-- HERO -->
+   <section class="hero" id="home" aria-label="bagian pembuka">
+    <div class="bg" aria-hidden="true"></div>
+    <div class="overlay" aria-hidden="true"></div>
+    <div class="container inner">
+      <div class="hero-card">
+        <div class="avatar" role="img" aria-label="Foto profil"></div>
+        <div>
+          <h1 class="title">Halo, saya <span contenteditable="true">Fahreza Nur Salam</span> 👋</h1>
+          <p class="subtitle">Pelajar | Ganteng kata ibu saya | Suka eksplor hal baru. Portofolio ini simple ajh ygy.</p>
+          <div class="cta">
+            <a class="btn" href="#gallery">Lihat Galeri</a>
+            <a class="btn" href="#contact">Hubungi Saya</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="container about">
+        <div class="card">
+          <h2>Tentang Saya</h2>
+          <p class="muted">saya pelajar yang tertarik pada desain web, fotografi, dan dunia otomotif. Saya suka sama yg punya singkatan SSJ 🤫YTTA.</p>
+          <div class="stats">
+            <div class="stat"><b>∞</b><span>Target/Pencapai</span></div>
+            <div class="stat"><b>3</b><span>Hobi Aktif</span></div>
+            <div class="stat"><b>7/10</b><span>Semangat Belajar</span></div>
+            </div>
+          </div>
+          <div class="card">
+            <h2>Hobi</h2>
+            <ul class="muted" style="margin:0; padding-left:18px; line-height:1.9">
+              <li>Olahraga/Workout💪</li>
+              <li>Main game 🎮</li>
+              <li>Nonton film live action/film animasi🎬</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- GALLERY -->
+        <section id="gallery">
+          <div class="container">
+            <h2>Beberapa Foto Kegiatan</h2>
+            <p class="muted" style="margin-bottom:16px">"Nikmati masa sekolahmu sebaik mungkin, karena waktu terus berjalan maju dan perlahan meninggalkan kenangan yang indah✨" aaanjayy kelassss, ebeww</p>
+            <div class="grid">
+              <figure class="tile w-6"><img alt="kegiatan 1" src="FOTO BERSAMA.jpg"></figure>
+              <figure class="tile w-3"><img alt="kegiatan 2" src="BEJIR GANTENGNYOOO.jpg"></figure>
+              <figure class="tile w-3"><img alt="kegiatan 3" src="SSTTT.jpg"></figure>
+              <figure class="tile w-4"><img alt="kegiatan 4" src="JUM'AT BERKAH.jpg"></figure>
+              <figure class="tile w-4"><img alt="kegiatan 5" src="LAKI.jpg"></figure>
+              <figure class="tile w-4"><img alt="kegiatan 6" src="TARUNA.jpg"></figure>
+            </div>
+          </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section id="contact">
+          <div class="container">
+            <div class="card">
+              <h2>Kontak & Sosial</h2>
+              <p class="muted">Kamu butuh uang? sama saya juga butuh uang, tapi kalau butuh teman main bisa hubungi saya via email (Gmail) atau Instagram.(note : pastikan anda adalah orang yang saya kenal)</p>
+              <div class="contact-actions">
+                <!-- GMAIL: ganti alamat emailmu di href di bawah -->
+                <a class="btn" href="mailto:nursalamfahreza@gmail.com?subject=Halo%20-%20dari%20Portofolio&body=Halo%20%5BNama%20Kamu%5D%2C%20saya%20tertarik%20untuk..." aria-label="Kirim email Gmail">
+                  <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm-1.4 4.25v9.35h-3V11L12 14.25 8.4 11v6.6h-3V8.26L12 12.5l6.6-4.25Z"/></svg>
+                  <span>Kirim Email</span>
+                </a>
+                <!-- INSTAGRAM: ganti username di href di bawah -->
+                <a class="btn" href="https://instagram.com/fhrza_r9" target="_blank" rel="noopener" aria-label="Buka Instagram">
+                  <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7Zm5 3.5a5.5 5.5 0 1 1 0 11a5.5 5.5 0 0 1 0-11Zm0 2a3.5 3.5 0 1 0 0 7a3.5 3.5 0 0 0 0-7Zm6.25-.75a1.25 1.25 0 1 1-2.5 0a1.25 1.25 0 0 1 2.5 0Z"/></svg>
+                  <span>Instagram</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <footer>
+          <div class="container" style="display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap">
+            <span>© <span id="year"></span> <span id="brandFooter">Fahreza Nur Salam</span></span>
+            <span class="muted">Dibuat dengan vibes Chill ajahh 😎🤙🤙✨</span>
+          </div>
+        </footer>
+
+        <script>
+          // Tahun otomatis
+          document.getElementById('year').textContent = new Date().getFullYear();
+
+          // Menu mobile sederhana
+          const menuBtn = document.getElementById('menuBtn');
+          const navLinks = document.getElementById('navLinks');
+          menuBtn?.addEventListener('click', ()=>{
+            const shown = getComputedStyle(navLinks).display !== 'none';
+            navLinks.style.display = shown ? 'none' : 'flex';
+          });
+
+          // Smooth scroll untuk anchor
+          document.querySelectorAll('a[href^="#"]').forEach(a=>{
+            a.addEventListener('click', e=>{
+              const id = a.getAttribute('href')?.slice(1);
+              const el = id && document.getElementById(id);
+              if(el){ e.preventDefault(); el.scrollIntoView({behavior:'smooth', block:'start'}); }
+            })
+          })
+
+          // Optional: Parallax halus di hero
+          const hero = document.querySelector('.hero .overlay');
+          window.addEventListener('mousemove', (e)=>{
+            const x = (e.clientX / window.innerWidth - .5) * 6;
+            const y = (e.clientY / window.innerHeight - .5) * 6;
+            hero.style.transform = `translate(${x}px, ${y}px)`;
+          });
+
+          // Tips cepat edit nama sekali, otomatis ke brand & footer
+          const nameEditable = document.querySelector('.title span[contenteditable]');
+          const brandName = document.getElementById('brandName');
+          const brandFooter = document.getElementById('brandFooter');
+          nameEditable.addEventListener('input', ()=>{
+            brandName.textContent = nameEditable.textContent || 'Nama Kamu';
+            brandFooter.textContent = nameEditable.textContent || 'Nama Kamu';
+          });
+        </script>
+      </body>
+      </html>
